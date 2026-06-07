@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Ağ Asistanı</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="authScreen" class="login-container">
+    <div id="loginBox" class="login-box">
+        <div class="icon-circle"><i class="fa-solid fa-lock"></i></div>
+        <h2>Giriş Yap</h2>
+        <p>Hesabına erişmek için bilgilerinle gir.</p>
+        <input type="text" id="loginUser" placeholder="Kullanıcı Adı" autocomplete="off">
+        <input type="password" id="loginPass" placeholder="Şifre">
+        <button onclick="window.girisYap()">GİRİŞ YAP <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+        <div class="toggle-text">Hesabın yok mu? <span onclick="window.formDegistir('kayit')">Kayıt Ol</span></div>
+    </div>
+
+    <div id="registerBox" class="login-box" style="display: none;">
+        <div class="icon-circle" style="background: linear-gradient(135deg, #10b981, #34d399);"><i class="fa-solid fa-user-plus"></i></div>
+        <h2>Kayıt Ol</h2>
+        <p>Yeni bir hesap oluştur.</p>
+        <input type="text" id="regUser" placeholder="Kullanıcı Adı Seç" autocomplete="off">
+        <input type="password" id="regPass" placeholder="Şifre Belirle">
+        <button onclick="window.kayitOl()" style="background: linear-gradient(135deg, #10b981, #34d399);">KAYIT OL <i class="fa-solid fa-check"></i></button>
+        <div class="toggle-text">Zaten üye misin? <span onclick="window.formDegistir('giris')">Giriş Yap</span></div>
+    </div>
+</div>
+
+<div id="appContainer" class="app-layout" style="display: none;">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span><i class="fa-solid fa-clock-rotate-left"></i> Geçmiş</span>
+            <button onclick="window.yeniSohbet()" class="new-chat-btn" title="Yeni Sohbet"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+        <div class="user-info">
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            <span id="displayUsername">Kullanıcı</span>
+            <button onclick="window.cikisYap()" title="Çıkış" class="logout-btn"><i class="fa-solid fa-power-off"></i></button>
+        </div>
+    </aside>
+
+    <main class="chat-area">
+        <div class="chat-card">
+            <div class="header" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 25px;">
+                <span>İNTERNET VE AĞ ASİSTANI </span>
+                <button id="soundBtn" onclick="window.sesAcKapa()" title="Sesi Aç/Kapat" style="background:none; border:none; color:#818cf8; cursor:pointer; font-size:18px;">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+
+            <div class="chat-box" id="mesajlar"></div>
+
+            <div id="dosyaOnizleme" style="display:none;">
+                <span id="dosyaAdi"><i class="fa-regular fa-image"></i> Dosya</span>
+                <button onclick="window.dosyaIptal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="input-area">
+                <input type="file" id="dosyaInput" accept="image/*, application/pdf" style="display: none;">
+                
+                <div id="sohbet-form" style="display:flex; align-items:center; width:100%; gap:10px; background:#1e293b; padding:8px 15px; border-radius:50px; border:1px solid rgba(255,255,255,0.1);">
+                    
+                    <input type="text" id="kullanici-girdisi" placeholder="Yaz veya konuş..." autocomplete="off" onkeypress="if(event.key === 'Enter') window.mesajGonder()">
+                    
+                    <label for="dosyaInput" class="attach-btn" title="Dosya/Resim Ekle">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </label>
+
+                    <button id="micBtn" onclick="window.sesleYaz()" class="mic-btn" title="Sesli Komut">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    
+                    <button id="sendBtn" onclick="window.mesajGonder()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+    </main>
+</div>
+
+<script src="java.js"></script>
+</body>
+</html>
